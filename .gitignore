@@ -1,0 +1,26 @@
+# فایل‌های موقت و سیستمی
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*~
+
+# وردپرس (هسته و فایل‌های تولیدشده در محل نصب، نه در مخزن)
+wp-config.php
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
+wp-content/ai1wm-backups/
+
+# وابستگی‌ها
+node_modules/
+vendor/
+
+# ویرایشگرها
+.idea/
+.vscode/
+*.sublime-*
+
+# محیط
+.env
+.env.*

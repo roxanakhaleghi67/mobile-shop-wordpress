@@ -1,0 +1,14 @@
+/* استایل سبک پنل مدیریت Mobile Shop Core */
+.ms-admin__lead { color: #5b6b7f; margin: 6px 0 22px; }
+.ms-admin__cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 26px; }
+.ms-admin__card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+.ms-admin__card span { color: #64748b; font-size: 13px; }
+.ms-admin__card strong { font-size: 20px; color: #0b2545; }
+.ms-admin__quick { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ms-admin__quick h2 { width: 100%; margin: 0 0 6px; font-size: 16px; }
+.ms-widget-list { margin: 0; padding: 0; list-style: none; }
+.ms-widget-list li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #e2e8f0; }
+.ms-widget-list li:last-child { border-bottom: 0; }
+
+/* راست‌به‌چپ تمیز در پنل */
+body.rtl #adminmenu .wp-menu-image { float: right; }
