@@ -125,7 +125,7 @@ The script checks the required files, PHP/Bash/JS syntax, the theme's Astra pare
 
 ## Privacy & demo data
 
-This repository is a **portfolio sample**. The brand, customers and orders you see are **fictional demo data** — there is no client name, address or contact information here, and **no passwords, API keys or tokens are stored in the code**: all secrets live in `wp-config.php` or the WordPress admin. Payment gateways ship in **sandbox mode** by default.
+This repository is a **portfolio sample**. The brand, customers and orders you see are **fictional demo data**: no real person, business, address or contact detail appears anywhere in the repository, and **no passwords, API keys or tokens are stored in the code** (all secrets live in `wp-config.php` or the WordPress admin). Payment gateways ship in **sandbox mode** by default.
 
 ## License
 

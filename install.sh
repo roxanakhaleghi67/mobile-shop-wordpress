@@ -195,7 +195,7 @@ $WP plugin install woocommerce --activate
 log "نصب قالب پایهٔ رایگان Astra..."
 $WP theme install astra
 
-log "نصب المنتور (صفحه‌ساز درخواستی کارفرما)..."
+log "نصب المنتور (صفحه‌ساز)..."
 $WP plugin install elementor --activate || warn "نصب المنتور ناموفق بود؛ بعداً از پیشخوان > افزونه‌ها نصب کنید."
 
 log "نصب افزونه‌های تکمیلی (علاقه‌مندی‌ها و فاکتور PDF)..."

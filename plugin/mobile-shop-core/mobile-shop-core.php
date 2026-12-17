@@ -4,7 +4,7 @@
  * Plugin URI:  https://github.com/roxanakhaleghi67/mobile-shop-wordpress
  * Description: هستهٔ فروشگاه لوازم جانبی موبایل: بازطراحی پنل مدیریت، نقش‌ها، درگاه پرداخت زرین‌پال، پیامک/ایمیل تأیید سفارش، سئوی محصول و ابزار دادهٔ نمونه.
  * Version:     1.0.0
- * Author:      Roxana Khaleghi
+ * Author:      Mobile Shop
  * Text Domain: mobile-shop-core
  * Requires PHP: 7.4
  * WC requires at least: 6.0
