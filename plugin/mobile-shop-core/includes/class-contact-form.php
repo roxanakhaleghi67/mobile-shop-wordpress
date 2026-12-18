@@ -24,6 +24,32 @@ class MS_Core_Contact_Form {
 		add_shortcode( 'ms_contact_form', array( $this, 'render' ) );
 		add_action( 'admin_post_ms_contact', array( $this, 'handle' ) );
 		add_action( 'admin_post_nopriv_ms_contact', array( $this, 'handle' ) );
+		add_action( 'init', array( $this, 'register_messages_cpt' ) );
+	}
+
+	/**
+	 * نوع محتوای «پیام‌های فرم تماس» برای مرور در پیشخوان.
+	 * پیام‌ها همیشه ذخیره می‌شوند تا اگر ایمیل سرور تنظیم نبود، هیچ پیامی گم نشود.
+	 */
+	public function register_messages_cpt() {
+		register_post_type(
+			'ms_message',
+			array(
+				'labels'          => array(
+					'name'          => __( 'پیام‌های تماس', 'mobile-shop-core' ),
+					'singular_name' => __( 'پیام تماس', 'mobile-shop-core' ),
+					'menu_name'     => __( 'پیام‌های تماس', 'mobile-shop-core' ),
+				),
+				'public'          => false,
+				'show_ui'         => true,
+				'show_in_menu'    => true,
+				'menu_icon'       => 'dashicons-email-alt',
+				'capability_type' => 'post',
+				'supports'        => array( 'title', 'editor' ),
+				'has_archive'     => false,
+				'rewrite'         => false,
+			)
+		);
 	}
 
 	/**
@@ -95,8 +121,26 @@ class MS_Core_Contact_Form {
 			$to      = get_option( 'admin_email' );
 			$subject = '' !== $subject ? $subject : sprintf( __( 'پیام تازه از فرم تماس — %s', 'mobile-shop-core' ), $name );
 			$body    = sprintf( "نام: %s\nایمیل: %s\n\n%s", $name, $email, $message );
+
+			// اول پیام در پیشخوان ذخیره می‌شود تا هیچ پیامی از دست نرود…
+			$post_id = wp_insert_post(
+				array(
+					'post_type'    => 'ms_message',
+					'post_status'  => 'private',
+					'post_title'   => $subject,
+					'post_content' => $body,
+				)
+			);
+			$stored  = ! is_wp_error( $post_id ) && $post_id > 0;
+			if ( $stored ) {
+				update_post_meta( $post_id, '_ms_sender_name', $name );
+				update_post_meta( $post_id, '_ms_sender_email', $email );
+			}
+
+			// …سپس ایمیل هم تلاش می‌شود؛ اگر سرور میل نداشت، کاربر خطا نمی‌بیند.
 			$headers = array( 'Reply-To: ' . $name . ' <' . $email . '>' );
-			$ok      = (bool) wp_mail( $to, $subject, $body, $headers );
+			$mailed  = (bool) wp_mail( $to, $subject, $body, $headers );
+			$ok      = $stored || $mailed;
 		}
 
 		$this->redirect( $ok );

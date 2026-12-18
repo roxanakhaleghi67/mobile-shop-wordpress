@@ -27,8 +27,15 @@ function mobile_shop_enqueue_assets() {
 	// استایل اصلی فروشگاه.
 	wp_enqueue_style( 'mobile-shop-main', MOBILE_SHOP_URI . '/assets/css/main.css', array( 'mobile-shop-parent' ), MOBILE_SHOP_VERSION );
 
+	// استایل نسخهٔ ۲: کاتالوگ، جست‌وجو و نوار موبایل.
+	wp_enqueue_style( 'mobile-shop-catalog', MOBILE_SHOP_URI . '/assets/css/catalog.css', array( 'mobile-shop-main' ), MOBILE_SHOP_VERSION );
+
+	// جلوه‌های ظاهری نسخهٔ ۲.
+	wp_enqueue_style( 'mobile-shop-polish', MOBILE_SHOP_URI . '/assets/css/polish.css', array( 'mobile-shop-catalog' ), MOBILE_SHOP_VERSION );
+
 	// اسکریپت فروشگاه (با defer).
 	wp_enqueue_script( 'mobile-shop-main', MOBILE_SHOP_URI . '/assets/js/main.js', array(), MOBILE_SHOP_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
+	wp_enqueue_script( 'mobile-shop-catalog', MOBILE_SHOP_URI . '/assets/js/catalog.js', array(), MOBILE_SHOP_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 }
 add_action( 'wp_enqueue_scripts', 'mobile_shop_enqueue_assets', 20 );
 

@@ -86,7 +86,8 @@ class MS_Core_SEO {
 		if ( ! function_exists( 'is_product' ) || ! is_product() ) {
 			return;
 		}
-		global $product;
+		// در wp_head هنوز حلقه اجرا نشده، پس محصول را از صفحهٔ جاری می‌گیریم.
+		$product = function_exists( 'wc_get_product' ) ? wc_get_product( get_queried_object_id() ) : null;
 		if ( ! $product ) {
 			return;
 		}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8">
+<title>راهنمای نصب فروشگاه — Mobile Shop</title>
+<style>
+  :root { --p:#0b2545; --a:#12b8a6; --l:#e8ecf1; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:28px 30px; font-family:Tahoma,"Segoe UI",sans-serif; color:#1f2937; background:#f6f8fb; }
+  .sheet { max-width:900px; margin:0 auto; background:#fff; border:1px solid var(--l); border-radius:16px; padding:26px 30px 30px; }
+  h1 { font-size:22px; margin:0 0 4px; color:var(--p); }
+  .sub { color:#6b7280; font-size:13px; margin-bottom:18px; }
+  h2 { font-size:16px; color:var(--p); margin:22px 0 8px; border-right:4px solid var(--a); padding-right:9px; }
+  pre { background:#0b2545; color:#e6f7f5; border-radius:12px; padding:14px 16px; direction:ltr; text-align:left;
+        font-family:Consolas,monospace; font-size:13.5px; line-height:1.9; overflow:auto; }
+  code { background:#eef2f7; padding:1px 6px; border-radius:6px; font-family:Consolas,monospace; font-size:12.5px; direction:ltr; display:inline-block; }
+  ol, ul { margin:8px 0 0; padding-right:20px; }
+  li { margin:6px 0; font-size:14px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .card { border:1px solid var(--l); border-radius:12px; padding:12px 14px; background:#fbfdff; }
+  .card b { color:var(--p); }
+  .note { background:#fff8e6; border:1px solid #f6dfa0; border-radius:12px; padding:10px 14px; font-size:13px; margin-top:16px; }
+  .foot { margin-top:20px; color:#6b7280; font-size:12px; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <h1>راهنمای نصب فروشگاه لوازم جانبی موبایل</h1>
+    <div class="sub">نسخهٔ ۲ — نصب روی سرور اوبونتو ۲۴ با سه خط دستور</div>
+
+    <h2>پیش‌نیاز</h2>
+    <ul>
+      <li>سرور <b>Ubuntu 24.04</b> با دسترسی root (ترجیحاً ۲ گیگ رم یا بیشتر).</li>
+      <li>دامنه‌ای که به IP سرور وصل شده باشد (اگر دامنه ندارید هم می‌شود، جای دامنه IP بگذارید).</li>
+    </ul>
+
+    <h2>سه خط نصب</h2>
+    <pre>unzip mobile-shop.zip
+cd mobile-shop
+sudo bash install.sh --domain shop.example.com --email you@example.com</pre>
+    <p style="font-size:13.5px;margin:8px 0 0">جای <code>shop.example.com</code> دامنهٔ خودتان و جای <code>you@example.com</code> ایمیل خودتان را بگذارید.
+    اگر دامنه ندارید: <code>sudo bash install.sh --skip-ssl --email you@example.com</code></p>
+
+    <h2>خروجی نصب</h2>
+    <p style="font-size:13.5px;margin:0">در پایان نصب، جدولی نمایش داده می‌شود که شامل این‌هاست:</p>
+    <div class="grid" style="margin-top:10px">
+      <div class="card"><b>آدرس سایت</b><br>مثلاً https://shop.example.com</div>
+      <div class="card"><b>پیشخوان مدیریت</b><br>https://shop.example.com/wp-admin</div>
+      <div class="card"><b>نام کاربری مدیر</b><br>admin</div>
+      <div class="card"><b>رمز مدیر</b><br>رمز تصادفی چاپ‌شده در همان جدول</div>
+    </div>
+
+    <h2>کارهای اولیهٔ پنل</h2>
+    <ol>
+      <li>ورود به پیشخوان با همان نام کاربری و رمز.</li>
+      <li><b>محصولات</b>: حذف محصولات نمونه و افزودن محصولات واقعی (عکس، قیمت، موجودی، رنگ).</li>
+      <li><b>ووکامرس ← تنظیمات ← پرداخت‌ها ← زیبال</b>: وارد کردن مرچنت‌کد و خاموش‌کردن حالت آزمایشی.</li>
+      <li><b>نمایش ← سفارشی‌سازی ← تنظیمات فروشگاه</b>: لوگو، رنگ، تلفن و متن‌ها.</li>
+      <li>ثبت یک سفارش آزمایشی و بررسی پیام تأیید.</li>
+    </ol>
+
+    <div class="note">هر جا گیر کردید، همین میز پلتفرم فریلنسری پیام بدهید؛ قدم‌به‌قدم راهنمایی می‌کنم. راهنمای کامل‌تر هم داخل بسته هست: <code>README.md</code> و <code>docs/راهنمای-مدیر.md</code>.</div>
+    <div class="foot">Mobile Shop — نسخهٔ ۲ · جست‌وجوی زنده · فیلتر و مرتب‌سازی · درگاه زیبال و کیف پول</div>
+  </div>
+</body>
+</html>

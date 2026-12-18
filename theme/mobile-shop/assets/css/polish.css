@@ -1,0 +1,227 @@
+/**
+ * Mobile Shop — لایهٔ جلوه‌های ظاهری نسخهٔ ۲.
+ * فقط استایل‌های امن و سبک؛ هیچ چیدمانی را جابه‌جا نمی‌کند.
+ */
+
+/* ---------------------------- هدر و نوار بالا ---------------------------- */
+.site-header,
+#masthead {
+  transition: box-shadow .25s ease, background .25s ease;
+}
+
+.ms-scrolled .site-header,
+.ms-scrolled #masthead {
+  box-shadow: 0 10px 30px rgba(11, 37, 69, .09);
+  background: rgba(255, 255, 255, .97);
+  backdrop-filter: blur(8px);
+}
+
+/* ------------------------------- هیرو ---------------------------------- */
+.ms-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ms-hero::before,
+.ms-hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: .5;
+  z-index: -1;
+  animation: ms-float 14s ease-in-out infinite;
+}
+
+.ms-hero::before {
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(18, 184, 166, .55), transparent 70%);
+  inset-inline-start: -120px;
+  top: -140px;
+}
+
+.ms-hero::after {
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(18, 58, 104, .45), transparent 70%);
+  inset-inline-end: -100px;
+  bottom: -120px;
+  animation-delay: -6s;
+}
+
+.ms-hero__title {
+  letter-spacing: -.2px;
+  line-height: 1.5;
+}
+
+.ms-hero__title strong,
+.ms-hero__title em {
+  background: linear-gradient(90deg, var(--ms-accent), #0b7f9c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-style: normal;
+}
+
+@keyframes ms-float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(20px, 24px, 0) scale(1.08); }
+}
+
+/* --------------------------- دکمه‌ها و لینک‌ها ---------------------------- */
+.ms-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform .18s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
+}
+
+.ms-btn--primary {
+  background: linear-gradient(135deg, var(--ms-primary), var(--ms-primary-soft));
+  box-shadow: 0 10px 26px rgba(11, 37, 69, .18);
+}
+
+.ms-btn--primary:hover {
+  background: linear-gradient(135deg, var(--ms-accent), #0b9c8d);
+  box-shadow: 0 14px 30px rgba(18, 184, 166, .28);
+  transform: translateY(-2px);
+}
+
+.ms-btn--primary:active { transform: translateY(0) scale(.99); }
+
+.ms-btn--primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, .35) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform .6s ease;
+}
+
+.ms-btn--primary:hover::after { transform: translateX(120%); }
+
+/* --------------------------- کارت‌های دسته‌بندی --------------------------- */
+.ms-cats__item,
+.ms-cat-card,
+.ms-cats a {
+  position: relative;
+  border-radius: var(--ms-radius);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.ms-cats__item:hover,
+.ms-cat-card:hover,
+.ms-cats a:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--ms-shadow-lg);
+}
+
+.ms-cats svg,
+.ms-cat-card svg {
+  transition: transform .28s ease, color .2s ease;
+}
+
+.ms-cats__item:hover svg,
+.ms-cat-card:hover svg { transform: scale(1.12) rotate(-4deg); color: var(--ms-accent); }
+
+/* ----------------------------- کارت محصول ------------------------------ */
+ul.products li.product .woocommerce-LoopProduct-link { display: block; overflow: hidden; border-radius: var(--ms-radius-sm); }
+
+ul.products li.product img {
+  transition: transform .45s cubic-bezier(.22, .61, .36, 1), filter .3s ease;
+  will-change: transform;
+}
+
+ul.products li.product:hover img { transform: scale(1.06); }
+ul.products li.product:hover .woocommerce-loop-product__title { color: var(--ms-primary); }
+
+ul.products li.product .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  opacity: .94;
+}
+
+ul.products li.product:hover .button { opacity: 1; }
+
+.ms-badge {
+  box-shadow: 0 6px 16px rgba(11, 37, 69, .18);
+  letter-spacing: .2px;
+}
+
+.ms-badge--sale { animation: ms-pulse 3.4s ease-in-out infinite; }
+
+@keyframes ms-pulse {
+  0%, 92%, 100% { transform: scale(1); }
+  95% { transform: scale(1.06); }
+}
+
+/* ------------------------------ ظاهر شدن -------------------------------- */
+.ms-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .6s ease, transform .6s cubic-bezier(.22, .61, .36, 1);
+}
+
+.ms-reveal.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ------------------------------- جزئیات --------------------------------- */
+.ms-section-title {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 8px;
+}
+
+.ms-section-title::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+  width: 54px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--ms-accent), transparent);
+}
+
+.ms-announce {
+  background: linear-gradient(90deg, var(--ms-primary), var(--ms-primary-soft) 60%, var(--ms-accent));
+  color: #fff;
+  font-size: 13px;
+  text-align: center;
+  padding: 8px 16px;
+}
+
+.ms-flycart__btn {
+  box-shadow: 0 12px 26px rgba(11, 37, 69, .24);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.ms-flycart__btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 16px 32px rgba(18, 184, 166, .3); }
+
+/* اسکلت بارگذاری تصویر تا لود کامل */
+ul.products li.product .woocommerce-LoopProduct-link {
+  background:
+    linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, .55) 50%, transparent 80%) 0 0 / 220% 100% no-repeat,
+    var(--ms-bg);
+  background-blend-mode: normal;
+}
+
+/* خط جداکنندهٔ نازک زیر هدر فروشگاه */
+.woocommerce-products-header {
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--ms-line);
+  margin-bottom: 16px;
+}
+
+.woocommerce-products-header__title { font-size: 22px; font-weight: 800; }
+
+@media (max-width: 820px) {
+  .ms-hero::before, .ms-hero::after { filter: blur(40px); opacity: .4; }
+  .woocommerce-products-header__title { font-size: 19px; }
+}

@@ -1,4 +1,4 @@
-/* پیش‌نمایش استاتیک سایت موبایل‌شاپ — استایل هدر/فوتر/صفحات که در قالب روی Astra سوار می‌شوند. */
+/* پیش‌نمایش استاتیک سایت Mobile Shop — استایل هدر/فوتر/صفحات که در قالب روی Astra سوار می‌شوند. */
 
 /* ---------- هدر ---------- */
 .ms-header { background: #fff; border-bottom: 1px solid var(--ms-line); position: sticky; top: 0; z-index: 50; }

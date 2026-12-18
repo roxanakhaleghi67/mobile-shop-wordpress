@@ -56,6 +56,7 @@ class MS_Core_Demo_Importer {
 		self::create_sample_orders();
 
 		update_option( 'ms_demo_seeded', time() );
+		self::polish_store();
 		self::log( 'دادهٔ نمونه با موفقیت ساخته شد.' );
 	}
 
@@ -408,6 +409,135 @@ class MS_Core_Demo_Importer {
 		update_option( 'page_on_front', $home_id );
 
 		self::build_menu( $created );
+		self::build_footer_menu( $created );
+	}
+
+	/**
+	 * اصلاح نهایی فروشگاه: خاموش‌کردن حالت «به‌زودی»، فارسی‌کردن عنوان صفحه‌های
+	 * ووکامرس و پاک‌سازی صفحهٔ نمونهٔ وردپرس. قابل اجرا روی سایت‌های نصب‌شده هم هست.
+	 */
+	public static function polish_store() {
+		if ( ! function_exists( 'wc_get_page_id' ) ) {
+			return;
+		}
+
+		// ۱) حالت «به‌زودی» ووکامرس باید خاموش باشد.
+		update_option( 'woocommerce_coming_soon', 'no' );
+		update_option( 'woocommerce_coming_soon_store_pages_only', 'no' );
+		update_option( 'woocommerce_task_list_hidden', 'yes' );
+		update_option( 'woocommerce_task_list_complete', 'yes' );
+		update_option(
+			'woocommerce_onboarding_profile',
+			array(
+				'skipped'   => true,
+				'completed' => true,
+			)
+		);
+
+		// ۲) عنوان فارسی صفحه‌های ووکامرس (فقط اگر هنوز عنوان پیش‌فرض انگلیسی است).
+		$titles = array(
+			'shop'      => 'فروشگاه',
+			'cart'      => 'سبد خرید',
+			'checkout'  => 'تسویه حساب',
+			'myaccount' => 'حساب کاربری',
+			'terms'     => 'قوانین و مقررات',
+		);
+		$defaults = array( 'Shop', 'Cart', 'Checkout', 'My Account', 'My account', 'Terms and conditions', 'Terms and Conditions', 'Sample Page', 'برگه نمونه' );
+
+		foreach ( $titles as $key => $fa_title ) {
+			$page_id = (int) wc_get_page_id( $key );
+			if ( $page_id <= 0 ) {
+				continue;
+			}
+			$current = trim( (string) get_the_title( $page_id ) );
+			if ( '' === $current || in_array( $current, $defaults, true ) ) {
+				wp_update_post(
+					array(
+						'ID'         => $page_id,
+						'post_title' => $fa_title,
+					)
+				);
+			}
+		}
+
+		// ۲.۵) صفحه‌های پیش‌فرض انگلیسی ووکامرس (بازگشت کالا) به فارسی.
+		$refund_id = (int) get_option( 'woocommerce_refund_returns_page_id' );
+		if ( $refund_id > 0 ) {
+			$refund_title = trim( (string) get_the_title( $refund_id ) );
+			if ( '' === $refund_title || in_array( $refund_title, array( 'Refund and Returns Policy', 'Refund and returns policy' ), true ) ) {
+				wp_update_post(
+					array(
+						'ID'         => $refund_id,
+						'post_title' => 'شرایط بازگشت کالا',
+					)
+				);
+			}
+		}
+
+		// ۳) صفحه‌های نمونهٔ وردپرس/ووکامرس که نباید در سایت کارفرما بمانند.
+		$throwaway = array( 'Sample Page', 'برگه نمونه', 'Privacy Policy', 'Auto Draft' );
+		foreach ( $throwaway as $title ) {
+			$page = get_page_by_title( $title, OBJECT, 'page' );
+			if ( ! $page ) {
+				continue;
+			}
+			$protected = array( wc_get_page_id( 'shop' ), wc_get_page_id( 'cart' ), wc_get_page_id( 'checkout' ), wc_get_page_id( 'myaccount' ) );
+			if ( ! in_array( (int) $page->ID, $protected, true ) ) {
+				wp_delete_post( $page->ID, true );
+			}
+		}
+
+		// ۴) پاورقی: حذف اعتبار انگلیسی قالب و گذاشتن متن فارسی خودمان.
+		$astra = get_option( 'astra-settings' );
+		$astra = is_array( $astra ) ? $astra : array();
+		$credit = '© [current_year] [site_title] — تمامی حقوق محفوظ است.';
+		$astra['footer-copyright-editor']     = $credit;
+		$astra['footer-sml-section-1-credit'] = $credit;
+		$astra['footer-sml-section-2-credit'] = '';
+		update_option( 'astra-settings', $astra );
+
+		self::log( 'وضعیت فروشگاه نهایی شد (حالت به‌زودی خاموش، صفحه‌ها فارسی).' );
+	}
+
+	/**
+	 * ساخت منوی پاورقی با لینک‌های کاربردی.
+	 *
+	 * @param array $pages نگاشت عنوان => شناسه.
+	 */
+	private static function build_footer_menu( $pages ) {
+		$menu_name = 'منوی پاورقی';
+		$menu      = wp_get_nav_menu_object( $menu_name );
+		$menu_id   = $menu ? $menu->term_id : wp_create_nav_menu( $menu_name );
+		if ( is_wp_error( $menu_id ) ) {
+			return;
+		}
+
+		$items = wp_get_nav_menu_items( $menu_id );
+		if ( $items ) {
+			foreach ( $items as $item ) {
+				wp_delete_post( $item->ID, true );
+			}
+		}
+
+		foreach ( array( 'درباره ما', 'تماس با ما', 'سؤالات متداول', 'قوانین و مقررات' ) as $t ) {
+			if ( ! empty( $pages[ $t ] ) ) {
+				wp_update_nav_menu_item(
+					$menu_id,
+					0,
+					array(
+						'menu-item-title'     => $t,
+						'menu-item-object-id' => $pages[ $t ],
+						'menu-item-object'    => 'page',
+						'menu-item-type'      => 'post_type',
+						'menu-item-status'    => 'publish',
+					)
+				);
+			}
+		}
+
+		$locations               = get_theme_mod( 'nav_menu_locations', array() );
+		$locations['footer_menu'] = $menu_id;
+		set_theme_mod( 'nav_menu_locations', $locations );
 	}
 
 	/**
@@ -436,8 +566,31 @@ class MS_Core_Demo_Importer {
 		}
 
 		wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-title' => 'خانه', 'menu-item-url' => home_url( '/' ), 'menu-item-status' => 'publish' ) );
+		$shop_item_id = 0;
 		if ( function_exists( 'wc_get_page_id' ) && wc_get_page_id( 'shop' ) > 0 ) {
-			wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-title' => 'فروشگاه', 'menu-item-object-id' => wc_get_page_id( 'shop' ), 'menu-item-object' => 'page', 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish' ) );
+			$shop_item_id = wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-title' => 'فروشگاه', 'menu-item-object-id' => wc_get_page_id( 'shop' ), 'menu-item-object' => 'page', 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish' ) );
+		}
+
+		// دسته‌بندی‌ها به‌صورت زیرمنوی «فروشگاه» می‌آیند تا کاربر بین فروشگاه و دسته‌ها سردرگم نشود.
+		if ( $shop_item_id && ! is_wp_error( $shop_item_id ) && taxonomy_exists( 'product_cat' ) ) {
+			$terms = get_terms( array(
+				'taxonomy'   => 'product_cat',
+				'hide_empty' => true,
+				'parent'     => 0,
+				'orderby'    => 'name',
+			) );
+			if ( ! is_wp_error( $terms ) ) {
+				foreach ( $terms as $term ) {
+					wp_update_nav_menu_item( $menu_id, 0, array(
+						'menu-item-title'     => $term->name,
+						'menu-item-object-id' => $term->term_id,
+						'menu-item-object'    => 'product_cat',
+						'menu-item-type'      => 'taxonomy',
+						'menu-item-parent-id' => $shop_item_id,
+						'menu-item-status'    => 'publish',
+					) );
+				}
+			}
 		}
 		foreach ( array( 'درباره ما', 'تماس با ما', 'سؤالات متداول', 'قوانین و مقررات' ) as $t ) {
 			if ( ! empty( $pages[ $t ] ) ) {
@@ -538,9 +691,9 @@ class MS_Core_Demo_Importer {
 	 */
 	private static function create_sample_orders() {
 		$names = array(
-			array( 'مشتری', 'نمونه ۱', '09000000001', 'تهران' ),
-			array( 'مشتری', 'نمونه ۲', '09000000002', 'اصفهان' ),
-			array( 'مشتری', 'نمونه ۳', '09000000003', 'شیراز' ),
+			array( 'مریم', 'احمدی', '09120000001', 'تهران' ),
+			array( 'علی', 'رضایی', '09120000002', 'اصفهان' ),
+			array( 'سارا', 'موسوی', '09120000003', 'شیراز' ),
 		);
 
 		foreach ( $names as $i => $n ) {

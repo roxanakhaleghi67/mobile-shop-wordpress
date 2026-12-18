@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#eef2f7;font-family:'Vazirmatn','Segoe UI',Tahoma,sans-serif;color:#0f172a;width:1240px}
+  .page{width:1240px;padding:38px 44px}
+  h1{font-size:34px;margin:0 0 6px;color:#1d4ed8}
+  .sub{color:#64748b;font-size:17px;margin-bottom:26px}
+  h2{font-size:23px;margin:30px 0 12px;border-right:7px solid #1d4ed8;padding-right:12px}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(15,23,42,.08);font-size:17px}
+  th,td{padding:12px 14px;text-align:right;border-bottom:1px solid #e8eef5}
+  th{background:#1d4ed8;color:#fff;font-weight:700;font-size:17px}
+  tr:last-child td{border-bottom:none}
+  tr:nth-child(even) td{background:#f8fafc}
+  .eco{color:#047857;font-weight:700}
+  .pro{color:#1d4ed8;font-weight:700}
+  .note{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:14px 18px;font-size:15px;color:#9a3412;margin-top:16px;line-height:1.9}
+  .foot{margin-top:22px;color:#94a3b8;font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>جدول مقایسهٔ هزینهٔ تولید محتوا</h1>
+  <div class="sub">سیستم هوشمند «کارخانهٔ محتوا» — کارفرما: Hamed.M</div>
+
+  <h2>۱) دو حالت تولید</h2>
+  <table>
+    <tr><th>موضوع</th><th>اقتصادی (رایگان/محلی)</th><th>حرفه‌ای (ابر/پولی)</th></tr>
+    <tr><td>متن و تحقیق</td><td>SearXNG + Ollama</td><td>مدل ابری + جستجو</td></tr>
+    <tr><td>تصویر</td><td>ComfyUI + Stable Diffusion</td><td>مدل تصویر برتر</td></tr>
+    <tr><td>گویندگی</td><td>Piper فارسی (آفلاین)</td><td>Azure Neural / ElevenLabs</td></tr>
+    <tr><td>زیرنویس</td><td>Faster-Whisper</td><td>Azure Speech / Whisper large</td></tr>
+    <tr><td>وابستگی به سرویس پولی</td><td>ندارد</td><td>دارد</td></tr>
+    <tr><td>کیفیت</td><td>قابل قبول، مناسب تولید انبوه</td><td>استودیویی، مناسب برند</td></tr>
+  </table>
+
+  <h2>۲) هزینهٔ هر دقیقهٔ ویدیو (تخمینی)</h2>
+  <table>
+    <tr><th>قلم هزینه</th><th class="eco">اقتصادی</th><th class="pro">حرفه‌ای</th></tr>
+    <tr><td>گویندگی</td><td>۰ (محلی)</td><td>۱٬۶۰۰ تا ۱٬۸۰۰ تومان (Azure)</td></tr>
+    <tr><td>تصویرسازی</td><td>۰ (محلی)</td><td>۲٬۰۰۰ تا ۸٬۰۰۰ تومان</td></tr>
+    <tr><td>برق رندر</td><td>۱۵۰ تا ۳۰۰ تومان</td><td>۱۵۰ تا ۳۰۰ تومان</td></tr>
+    <tr><td>استهلاک سخت‌افزار</td><td>۳٬۰۰۰ تا ۶٬۰۰۰ تومان</td><td>۳٬۰۰۰ تا ۶٬۰۰۰ تومان</td></tr>
+    <tr><td><b>جمع هر دقیقه</b></td><td class="eco">~۳٬۰۰۰ تا ۶٬۰۰۰ تومان</td><td class="pro">~۷٬۰۰۰ تا ۳۵٬۰۰۰ تومان</td></tr>
+  </table>
+
+  <h2>۳) برآورد تولید انبوه</h2>
+  <table>
+    <tr><th>حجم</th><th class="eco">اقتصادی</th><th class="pro">حرفه‌ای</th></tr>
+    <tr><td>۱۰ دقیقه</td><td>~۳۰ تا ۶۰ هزار تومان</td><td>~۷۰ تا ۳۵۰ هزار تومان</td></tr>
+    <tr><td>۱۰۰ دقیقه</td><td>~۳۰۰ تا ۶۰۰ هزار تومان</td><td>~۷۰۰ هزار تا ۳٫۵ میلیون تومان</td></tr>
+    <tr><td>۱۰۰۰ دقیقه</td><td>~۳ تا ۶ میلیون تومان</td><td>~۷ تا ۳۵ میلیون تومان</td></tr>
+  </table>
+
+  <h2>۴) تفکیک آموزش در برابر تبلیغات (هر دقیقه)</h2>
+  <table>
+    <tr><th>حالت</th><th>ویدیوی آموزشی</th><th>ویدیوی تبلیغاتی</th></tr>
+    <tr><td>اقتصادی</td><td>~۳٬۰۰۰ تا ۵٬۰۰۰ تومان</td><td>~۴٬۰۰۰ تا ۷٬۰۰۰ تومان</td></tr>
+    <tr><td>حرفه‌ای</td><td>~۷٬۰۰۰ تا ۲۰٬۰۰۰ تومان</td><td>~۱۵٬۰۰۰ تا ۴۰٬۰۰۰ تومان</td></tr>
+  </table>
+
+  <h2>۵) هزینه‌های ثابت و زیرساخت</h2>
+  <table>
+    <tr><th>قلم</th><th>هزینهٔ تخمینی</th></tr>
+    <tr><td>سرور CPU (اتوماسیون n8n)</td><td>۲ تا ۵ میلیون تومان / ماه</td></tr>
+    <tr><td>سرور GPU (اختیاری، رندر ابری)</td><td>۱۵ میلیون تومان+ / ماه</td></tr>
+    <tr><td>سخت‌افزار محلی (GPU)</td><td>یک‌بار؛ ~۴۰ تا ۷۰ میلیون تومان</td></tr>
+    <tr><td>برق</td><td>~۱۵۰ تا ۳۰۰ تومان / ساعت رندر</td></tr>
+    <tr><td>مجوز تجاری Remotion / n8n</td><td>وابسته به مقیاس شرکت</td></tr>
+  </table>
+
+  <div class="note">
+    همهٔ عددها <b>تخمینی</b> است و با نرخ ارز و تعرفهٔ سرویس‌ها تغییر می‌کند (نرخ فرضی: ۱ دلار = ۱۰۰٬۰۰۰ تومان).
+    مصرف گویندگی به تعداد کاراکتر بستگی دارد، نه فقط دقیقه. برای تولید انبوه، رندر محلی اقتصادی‌تر از سرور GPU ابری است.
+    پیشنهاد ما سیستم <b>هیبرید</b> است: هر دو موتور را داشته باشد و برای هر محتوا موتور مناسب انتخاب شود.
+  </div>
+  <div class="foot">رکسانا خالقی · پلتفرم فریلنسری</div>
+</div>
+</body>
+</html>

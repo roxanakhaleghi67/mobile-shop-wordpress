@@ -17,6 +17,9 @@ A complete, production-ready online store for **mobile accessories**, built on *
 ## Features
 
 - **Storefront:** announcement bar, hero banner, category grid, best sellers, daily deals, brand strip and trust bar.
+- **Live product search (v2):** sticky search bar on every page, AJAX suggestions with image, price, stock and category; keyboard navigation and a 5-minute cache.
+- **Filters & sorting (v2):** category chips, min/max price range, in-stock only, clear-filter chips, and seven sort modes including best sellers, cheapest, most viewed and biggest discount.
+- **Mobile-first UX (v2):** bottom navigation (home, shop, search, cart with counter, account), hover-zoom product cards, percentage discount and out-of-stock badges, scroll-reveal sections and reduced-motion support.
 - **Full WooCommerce shop:** variable products with colours, stock, discounts, coupons, shipping and tax.
 - **Customer accounts:** register / log in, saved addresses, order tracking, wishlist and a printable PDF invoice.
 - **Wallet:** top up the balance in several steps and with several cards, then pay for orders from the wallet or the gateway.

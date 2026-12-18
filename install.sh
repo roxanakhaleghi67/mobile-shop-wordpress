@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# نصب‌کنندهٔ فروشگاه لوازم جانبی موبایل «موبایل‌شاپ»
+# نصب‌کنندهٔ Mobile Shop
 # پشتیبانی: Ubuntu 24.04 (اصلی) — همچنین Ubuntu 22.04 و Debian 12
 #
 # استفاده:
@@ -30,7 +30,7 @@ SITE_TITLE="${SITE_TITLE:-فروشگاه لوازم جانبی موبایل}"
 SKIP_SSL="${SKIP_SSL:-no}"
 SEED_DEMO="${SEED_DEMO:-yes}"
 DB_NAME="${DB_NAME:-mobile_shop}"
-DB_USER="${DB_USER:-mobile_shop_user}"
+DB_USER="${DB_USER:-mobile_user}"
 DB_PASS="${DB_PASS:-}"
 PHP_VERSION="${PHP_VERSION:-8.3}"
 
@@ -192,10 +192,18 @@ fi
 log "نصب ووکامرس..."
 $WP plugin install woocommerce --activate
 
+# حالت «به‌زودی» ووکامرس باید خاموش باشد، وگرنه فروشگاه به بازدیدکننده فقط پیام «به‌زودی» نشان می‌دهد.
+$WP option update woocommerce_coming_soon no 2>/dev/null || true
+$WP option update woocommerce_coming_soon_store_pages_only no 2>/dev/null || true
+$WP option update woocommerce_task_list_hidden yes 2>/dev/null || true
+$WP option update woocommerce_task_list_complete yes 2>/dev/null || true
+$WP option update woocommerce_onboarding_profile '{"skipped":true,"completed":true}' --format=json 2>/dev/null || true
+ok "حالت فروشگاه روی «فعال» تنظیم شد."
+
 log "نصب قالب پایهٔ رایگان Astra..."
 $WP theme install astra
 
-log "نصب المنتور (صفحه‌ساز)..."
+log "نصب المنتور (صفحه‌ساز درخواستی کارفرما)..."
 $WP plugin install elementor --activate || warn "نصب المنتور ناموفق بود؛ بعداً از پیشخوان > افزونه‌ها نصب کنید."
 
 log "نصب افزونه‌های تکمیلی (علاقه‌مندی‌ها و فاکتور PDF)..."
@@ -208,7 +216,7 @@ if [[ -d "${SCRIPT_DIR}/theme/mobile-shop" ]]; then
 	mkdir -p "${WEB_ROOT}/wp-content/themes/mobile-shop"
 	rsync -a --delete "${SCRIPT_DIR}/theme/mobile-shop/" "${WEB_ROOT}/wp-content/themes/mobile-shop/"
 	$WP theme activate mobile-shop
-	ok "قالب «فروشگاه موبایل‌شاپ» فعال شد."
+	ok "قالب «Mobile Shop» فعال شد."
 else
 	warn "پوشهٔ قالب پیدا نشد: ${SCRIPT_DIR}/theme/mobile-shop"
 fi

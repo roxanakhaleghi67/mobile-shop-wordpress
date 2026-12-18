@@ -87,3 +87,58 @@ function mobile_shop_footer_note() {
 	<?php
 }
 add_action( 'wp_footer', 'mobile_shop_footer_note', 30 );
+
+/**
+ * نوار پایین موبایل: خانه، فروشگاه، جست‌وجو، سبد، حساب کاربری.
+ */
+function ms_v2_bottom_nav() {
+	if ( ! function_exists( 'WC' ) ) {
+		return;
+	}
+	$count = WC()->cart ? WC()->cart->get_cart_contents_count() : 0;
+	$shop  = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/' );
+	$items = array(
+		array(
+			'label' => __( 'خانه', 'mobile-shop' ),
+			'url'   => home_url( '/' ),
+			'icon'  => 'home',
+			'class' => is_front_page() ? 'is-active' : '',
+		),
+		array(
+			'label' => __( 'فروشگاه', 'mobile-shop' ),
+			'url'   => $shop,
+			'icon'  => 'grid',
+			'class' => ( function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() ) ) ? 'is-active' : '',
+		),
+		array(
+			'label' => __( 'جست‌وجو', 'mobile-shop' ),
+			'url'   => '#ms-search-input',
+			'icon'  => 'search',
+			'class' => 'ms-bottomnav__link--search',
+		),
+		array(
+			'label' => __( 'سبد خرید', 'mobile-shop' ),
+			'url'   => wc_get_cart_url(),
+			'icon'  => 'cart',
+			'class' => is_cart() ? 'is-active' : '',
+			'badge' => $count,
+		),
+		array(
+			'label' => __( 'حساب من', 'mobile-shop' ),
+			'url'   => wc_get_page_permalink( 'myaccount' ),
+			'icon'  => 'user',
+			'class' => is_account_page() ? 'is-active' : '',
+		),
+	);
+	echo '<nav class="ms-bottomnav" aria-label="' . esc_attr__( 'دسترسی سریع', 'mobile-shop' ) . '"><ul class="ms-bottomnav__list">';
+	foreach ( $items as $item ) {
+		echo '<li class="ms-bottomnav__item"><a class="ms-bottomnav__link ' . esc_attr( $item['class'] ) . '" href="' . esc_url( $item['url'] ) . '">';
+		echo mobile_shop_icon( $item['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		if ( ! empty( $item['badge'] ) ) {
+			echo '<span class="ms-bottomnav__badge">' . esc_html( number_format_i18n( $item['badge'] ) ) . '</span>';
+		}
+		echo '<span>' . esc_html( $item['label'] ) . '</span></a></li>';
+	}
+	echo '</ul></nav>';
+}
+add_action( 'wp_footer', 'ms_v2_bottom_nav', 21 );

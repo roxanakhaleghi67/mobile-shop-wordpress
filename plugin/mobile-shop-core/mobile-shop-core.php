@@ -1,10 +1,10 @@
 <?php
 /**
  * Plugin Name: Mobile Shop Core
- * Plugin URI:  https://github.com/roxanakhaleghi67/mobile-shop-wordpress
+ * Plugin URI:  https://github.com/roxanakhaleghi67/mobile-shop
  * Description: هستهٔ فروشگاه لوازم جانبی موبایل: بازطراحی پنل مدیریت، نقش‌ها، درگاه پرداخت زرین‌پال، پیامک/ایمیل تأیید سفارش، سئوی محصول و ابزار دادهٔ نمونه.
  * Version:     1.0.0
- * Author:      Mobile Shop
+ * Author:      Roxana Khaleghi
  * Text Domain: mobile-shop-core
  * Requires PHP: 7.4
  * WC requires at least: 6.0
@@ -79,7 +79,11 @@ function ms_core_activate() {
 		wp_die( esc_html__( 'برای فعال‌سازی این افزونه، ابتدا ووکامرس را نصب و فعال کنید.', 'mobile-shop-core' ) );
 	}
 	require_once MS_CORE_DIR . 'includes/class-admin.php';
+	require_once MS_CORE_DIR . 'includes/class-demo-importer.php';
 	MS_Core_Admin::install_roles();
+	if ( class_exists( 'MS_Core_Demo_Importer' ) ) {
+		MS_Core_Demo_Importer::polish_store();
+	}
 	flush_rewrite_rules();
 }
 register_activation_hook( __FILE__, 'ms_core_activate' );
