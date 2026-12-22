@@ -10,6 +10,8 @@
 
 **پیش‌نمایش زنده:** <https://roxanakhaleghi67.github.io/mobile-shop-wordpress/> · **[English README](README.md)**
 
+دموی استاتیک با پالت تازهٔ **شفق قطبی (aurora)**: آسمان شب نیلی با درخشش سبز-فیروزه‌ای و بنفش.
+
 ![صفحهٔ اصلی موبایل‌شاپ](screenshots/01-home.png)
 
 > پوشهٔ `preview/` یک نسخهٔ **استاتیک و کلیک‌پذیر** از طراحی است که روی GitHub Pages منتشر شده تا هر بازدیدکننده‌ای بدون نصب، فروشگاه را ببیند و صفحات را باز کند. فروشگاه واقعی و پویا روی وردپرس اجرا می‌شود (بخش «شروع سریع» را ببینید).
@@ -127,3 +129,11 @@ bash tests/run-checks.sh
 ## مجوز
 
 تحت مجوز **GNU General Public License نسخهٔ ۲ یا بالاتر** منتشر شده است — فایل [LICENSE](LICENSE). این مجوز با پروانهٔ قالب‌ها و افزونه‌های وردپرس هم‌خوان است.
+
+## سازنده
+
+**رکسانا خالقی (Roxana Khaleghi)** — [github.com/roxanakhaleghi67](https://github.com/roxanakhaleghi67)
+
+## همچنین ببینید
+
+- [**رزگلد بیوتی — سالن زیبایی، نوبت‌دهی و فروشگاه لوازم آرایشی**](https://github.com/roxanakhaleghi67/salon-booking-wordpress) · [دموی زنده](https://roxanakhaleghi67.github.io/salon-booking-wordpress/) — سایت وردپرسی نوبت‌دهی و فروشگاه با همین رویکرد.

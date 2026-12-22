@@ -4,18 +4,18 @@
  */
 
 :root {
-  --ms-primary: #0b2545;
-  --ms-accent: #12b8a6;
-  --ms-primary-soft: #123a68;
-  --ms-ink: #1f2937;
-  --ms-muted: #6b7280;
-  --ms-line: #e8ecf1;
-  --ms-bg: #f6f8fb;
+  --ms-primary: #17103a;
+  --ms-accent: #2fe0b0;
+  --ms-primary-soft: #2a1d5e;
+  --ms-ink: #1f1a33;
+  --ms-muted: #6b6780;
+  --ms-line: #e8e5f4;
+  --ms-bg: #f5f4fb;
   --ms-white: #ffffff;
   --ms-radius: 14px;
   --ms-radius-sm: 10px;
-  --ms-shadow: 0 8px 30px rgba(11, 37, 69, 0.08);
-  --ms-shadow-lg: 0 18px 50px rgba(11, 37, 69, 0.14);
+  --ms-shadow: 0 8px 30px rgba(23, 16, 58, 0.08);
+  --ms-shadow-lg: 0 18px 50px rgba(23, 16, 58, 0.14);
   --ms-container: 1240px;
 }
 
@@ -47,14 +47,14 @@ a:hover { color: var(--ms-accent); }
 .ms-btn:hover { transform: translateY(-1px); }
 .ms-btn--primary { background: var(--ms-primary); color: #fff; }
 .ms-btn--primary:hover { background: var(--ms-primary-soft); color: #fff; box-shadow: var(--ms-shadow); }
-.ms-btn--accent { background: var(--ms-accent); color: #04211d; }
-.ms-btn--accent:hover { color: #04211d; box-shadow: 0 10px 26px rgba(18,184,166,.35); }
+.ms-btn--accent { background: var(--ms-accent); color: #06251b; }
+.ms-btn--accent:hover { color: #06251b; box-shadow: 0 10px 26px rgba(18,184,166,.35); }
 .ms-btn--ghost { background: transparent; border-color: rgba(255,255,255,.6); color: #fff; }
 .ms-btn--ghost:hover { background: rgba(255,255,255,.12); color: #fff; }
 .ms-btn--lg { padding: 14px 30px; font-size: 16px; }
 
 /* ---------- نوار اعلان ---------- */
-.ms-announce { background: var(--ms-primary); color: #eaf2ff; font-size: 13.5px; text-align: center; padding: 8px 0; }
+.ms-announce { background: var(--ms-primary); color: #efeaff; font-size: 13.5px; text-align: center; padding: 8px 0; }
 
 /* ---------- نوار اعتماد ---------- */
 .ms-trustbar { background: var(--ms-bg); border-bottom: 1px solid var(--ms-line); }
@@ -67,22 +67,25 @@ a:hover { color: var(--ms-accent); }
 
 /* ---------- هیرو ---------- */
 .ms-hero {
-  background: radial-gradient(120% 120% at 80% 0%, #16386a 0%, var(--ms-primary) 55%, #071a33 100%);
+  background:
+    radial-gradient(120% 120% at 85% 0%, rgba(47,224,176,.38) 0%, transparent 46%),
+    radial-gradient(120% 120% at 8% 100%, rgba(180,107,255,.40) 0%, transparent 52%),
+    linear-gradient(135deg, #17103a 0%, #2a1d5e 45%, #123f52 100%);
   color: #fff; overflow: hidden;
 }
 .ms-hero__inner { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 24px; padding: 64px 16px; }
 .ms-hero__eyebrow { display: inline-block; font-size: 13px; letter-spacing: .5px; background: rgba(255,255,255,.12); padding: 6px 14px; border-radius: 999px; margin-bottom: 16px; }
 .ms-hero__title { font-size: 40px; line-height: 1.4; margin: 0 0 14px; font-weight: 800; }
-.ms-hero__text { font-size: 17px; color: #cfdcf0; max-width: 46ch; margin: 0 0 26px; }
+.ms-hero__text { font-size: 17px; color: #d8cff0; max-width: 46ch; margin: 0 0 26px; }
 .ms-hero__actions { display: flex; gap: 12px; flex-wrap: wrap; }
 .ms-hero__art { display: flex; justify-content: center; }
 .ms-hero__phone {
   position: relative; width: 240px; height: 460px; border-radius: 38px;
-  background: linear-gradient(160deg, #1e4e8c, #0a1f3c);
-  border: 8px solid #0c2b52; box-shadow: var(--ms-shadow-lg);
+  background: linear-gradient(160deg, #4a37a0, #17103a);
+  border: 8px solid #2a1d5e; box-shadow: var(--ms-shadow-lg);
 }
 .ms-hero__dot { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); width: 70px; height: 9px; border-radius: 999px; background: rgba(255,255,255,.25); }
-.ms-hero__glow { position: absolute; inset: auto 24px 60px; height: 130px; border-radius: 24px; background: radial-gradient(circle at 50% 40%, rgba(18,184,166,.9), transparent 70%); filter: blur(6px); }
+.ms-hero__glow { position: absolute; inset: auto 24px 60px; height: 130px; border-radius: 24px; background: radial-gradient(circle at 50% 40%, rgba(47,224,176,.9), transparent 70%); filter: blur(6px); }
 
 /* ---------- سرتیتر بخش ---------- */
 .ms-section__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; }
@@ -119,7 +122,7 @@ a:hover { color: var(--ms-accent); }
 .ms-star.is-on { color: #f5a623; }
 .ms-product__price { font-weight: 800; color: var(--ms-primary); margin: 8px 0 12px; }
 .ms-product__price del { color: var(--ms-muted); font-weight: 400; font-size: 13px; }
-.ms-product__price ins { text-decoration: none; color: #e0405c; }
+.ms-product__price ins { text-decoration: none; color: #e040a0; }
 .ms-product .ms-btn { width: 100%; }
 
 /* ---------- نشان‌ها ---------- */
@@ -127,12 +130,12 @@ a:hover { color: var(--ms-accent); }
   position: absolute; top: 12px; inset-inline-start: 12px; z-index: 2;
   font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; color: #fff;
 }
-.ms-badge--sale { background: #e0405c; }
-.ms-badge--out { background: #6b7280; top: auto; bottom: 12px; }
-.ms-badge--new { background: var(--ms-accent); color: #04211d; }
+.ms-badge--sale { background: #e040a0; }
+.ms-badge--out { background: #6b6780; top: auto; bottom: 12px; }
+.ms-badge--new { background: var(--ms-accent); color: #06251b; }
 
 /* ---------- پیشنهاد ویژه ---------- */
-.ms-deal__box { background: linear-gradient(135deg, #fff, #eef7f6); border: 1px solid var(--ms-line); border-radius: 22px; padding: 26px; display: grid; grid-template-columns: .7fr 2fr; gap: 22px; box-shadow: var(--ms-shadow); }
+.ms-deal__box { background: linear-gradient(135deg, #fff, #eafaf5); border: 1px solid var(--ms-line); border-radius: 22px; padding: 26px; display: grid; grid-template-columns: .7fr 2fr; gap: 22px; box-shadow: var(--ms-shadow); }
 .ms-deal__title { font-size: 24px; margin: 0 0 10px; }
 .ms-deal__text { color: var(--ms-muted); margin: 0 0 18px; }
 
@@ -153,17 +156,17 @@ a:hover { color: var(--ms-accent); }
 .ms-flycart { position: fixed; inset-inline-start: 20px; bottom: 22px; z-index: 999; }
 .ms-flycart__btn {
   position: relative; width: 58px; height: 58px; border-radius: 50%;
-  background: var(--ms-accent); color: #04211d; display: grid; place-items: center;
+  background: var(--ms-accent); color: #06251b; display: grid; place-items: center;
   box-shadow: 0 12px 30px rgba(18,184,166,.45);
 }
-.ms-flycart__btn:hover { color: #04211d; }
+.ms-flycart__btn:hover { color: #06251b; }
 .ms-flycart__count {
   position: absolute; top: -4px; inset-inline-end: -4px; min-width: 22px; height: 22px; padding: 0 5px;
   background: var(--ms-primary); color: #fff; border-radius: 999px; font-size: 12px; font-weight: 700; display: grid; place-items: center;
 }
 
 /* ---------- فوتر ---------- */
-.ms-footer-note { background: var(--ms-primary); color: #cddbf0; text-align: center; padding: 16px 0; font-size: 13px; }
+.ms-footer-note { background: var(--ms-primary); color: #d8cff0; text-align: center; padding: 16px 0; font-size: 13px; }
 .ms-footer-note a { color: #fff; }
 
 /* ---------- سازگاری ووکامرس ---------- */
@@ -176,7 +179,7 @@ a:hover { color: var(--ms-accent); }
 .woocommerce .woocommerce-message { border-top-color: var(--ms-accent); }
 .woocommerce a.button.alt,
 .woocommerce button.button.alt,
-.woocommerce input.button.alt { background: var(--ms-accent) !important; color: #04211d !important; border-radius: 999px !important; }
+.woocommerce input.button.alt { background: var(--ms-accent) !important; color: #06251b !important; border-radius: 999px !important; }
 .single-product .summary .price { color: var(--ms-primary); font-size: 26px; }
 
 /* ---------- واکنش‌گرایی ---------- */
@@ -224,5 +227,5 @@ a:hover { color: var(--ms-accent); }
 .ms-contact__row textarea:focus { outline: 2px solid var(--ms-accent); border-color: var(--ms-accent); }
 .ms-contact__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .ms-notice { max-width: 640px; margin: 0 auto 18px; padding: 12px 16px; border-radius: var(--ms-radius-sm); font-weight: 600; }
-.ms-notice--ok { background: #e7f8f5; color: #0a6b60; border: 1px solid #b7e7e0; }
-.ms-notice--err { background: #fdecef; color: #a01236; border: 1px solid #f6c2cd; }
+.ms-notice--ok { background: #e9fbf4; color: #0f8a63; border: 1px solid #b7f0e0; }
+.ms-notice--err { background: #fdecef; color: #7a1a6a; border: 1px solid #f6c2cd; }

@@ -10,6 +10,8 @@ A complete, production-ready online store for **mobile accessories**, built on *
 
 **[Live demo](https://roxanakhaleghi67.github.io/mobile-shop-wordpress/)** · **[فارسی: توضیحات کامل](README.fa.md)**
 
+The demo uses a fresh **aurora** palette (deep indigo night sky with teal-green and violet glows).
+
 ![Mobile Shop home page](screenshots/01-home.png)
 
 > The `preview/` folder is a static, click-through build of the design that is published on GitHub Pages, so anyone can explore the store without installing anything. The real, dynamic store runs on WordPress (see *Quick start* below).
@@ -133,3 +135,11 @@ This repository is a **portfolio sample**. The brand, customers and orders you s
 ## License
 
 Released under the **GNU General Public License v2.0 or later** — see [LICENSE](LICENSE). This matches the WordPress theme and plugin licensing.
+
+## Author
+
+**Roxana Khaleghi** — [github.com/roxanakhaleghi67](https://github.com/roxanakhaleghi67)
+
+## See also
+
+- [**Rose Gold Beauty — salon booking & cosmetics store**](https://github.com/roxanakhaleghi67/salon-booking-wordpress) · [live demo](https://roxanakhaleghi67.github.io/salon-booking-wordpress/) — a WordPress booking + shop site built with the same approach.
