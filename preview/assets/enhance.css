@@ -47,8 +47,9 @@
 .ms-reveal.is-in { opacity: 1; transform: none; transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1); }
 
 @media (prefers-reduced-motion: reduce) {
-  .ms-hero::before, .ms-hero::after, .ms-hero__photo, .ms-brands__track { animation: none; }
-  .ms-reveal { opacity: 1; transform: none; }
+  .ms-hero::before, .ms-hero::after, .ms-hero__photo { animation-duration: 26s; }
+  .ms-brands__track { animation: none; }
+  .ms-reveal { transform: none; transition: opacity .45s ease; }
 }
 
 /* ---------- AI chat ---------- */
@@ -87,12 +88,14 @@
 
 /* ---------- floating shapes + working cart (demo) ---------- */
 .ms-floaties { position: fixed; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
-.ms-floaty { position: absolute; font-size: 20px; color: rgba(47,224,176,.6); animation: msFloatY 12s ease-in-out infinite; }
+.ms-floaty { position: absolute; font-size: 28px; color: rgba(47,224,176,.75); animation: msFloatY 10s ease-in-out infinite; }
 .ms-floaty--1 { top: 16%; inset-inline-start: 5%; }
-.ms-floaty--2 { top: 34%; inset-inline-end: 7%; font-size: 15px; color: rgba(196,112,255,.7); animation-delay: 1.1s; }
-.ms-floaty--3 { top: 62%; inset-inline-start: 10%; font-size: 17px; animation-delay: 2.3s; }
-.ms-floaty--4 { top: 80%; inset-inline-end: 12%; animation-delay: .7s; }
-@keyframes msFloatY { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-26px) rotate(10deg); } }
+.ms-floaty--2 { top: 34%; inset-inline-end: 7%; font-size: 18px; color: rgba(196,112,255,.8); animation-delay: 1.1s; }
+.ms-floaty--3 { top: 62%; inset-inline-start: 10%; font-size: 22px; animation-delay: 2.3s; }
+.ms-floaty--4 { top: 80%; inset-inline-end: 12%; font-size: 24px; animation-delay: .7s; }
+.ms-floaty--5 { top: 48%; inset-inline-start: 3%; font-size: 17px; color: rgba(47,224,176,.7); animation-delay: 1.8s; }
+.ms-floaty--6 { top: 70%; inset-inline-end: 4%; font-size: 19px; color: rgba(196,112,255,.75); animation-delay: 2.9s; }
+@keyframes msFloatY { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-34px) rotate(11deg); } }
 
 .ms-cart { position: fixed; top: 0; bottom: 0; right: 0; width: 380px; max-width: 94vw; background: var(--ms-white);
   z-index: 1200; transform: translateX(112%); transition: transform .34s cubic-bezier(.2,.8,.2,1); display: flex; box-shadow: -18px 0 50px rgba(23,16,58,.22); }
@@ -118,4 +121,4 @@
 .ms-toast.is-on { opacity: 1; transform: translate(-50%,0); }
 .ms-count.is-bump, .ms-flycart__count.is-bump { animation: msBump .45s ease; }
 @keyframes msBump { 0% { transform: scale(1); } 45% { transform: scale(1.5); } 100% { transform: scale(1); } }
-@media (prefers-reduced-motion: reduce) { .ms-floaty { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ms-floaty { animation-duration: 20s; } }

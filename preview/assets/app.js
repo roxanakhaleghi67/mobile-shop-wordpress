@@ -168,7 +168,8 @@
     var deco = document.createElement("div");
     deco.className = "ms-floaties"; deco.setAttribute("aria-hidden", "true");
     deco.innerHTML = '<span class="ms-floaty ms-floaty--1">✦</span><span class="ms-floaty ms-floaty--2">✧</span>' +
-      '<span class="ms-floaty ms-floaty--3">❋</span><span class="ms-floaty ms-floaty--4">✿</span>';
+      '<span class="ms-floaty ms-floaty--3">❋</span><span class="ms-floaty ms-floaty--4">✿</span>' +
+      '<span class="ms-floaty ms-floaty--5">✺</span><span class="ms-floaty ms-floaty--6">✵</span>';
     document.body.appendChild(deco);
 
     /* toast */
