@@ -205,9 +205,9 @@ a:hover { color: var(--ms-accent); }
   .ms-trustbar__row { grid-template-columns: 1fr; }
 }
 
-/* دسترس‌پذیری: احترام به کاهش انیمیشن */
+/* دسترس‌پذیری: حرکت‌های تزئینی را سبک‌تر می‌کنیم، اما جلوه‌های شناور حذف نمی‌شوند */
 @media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; }
+  .ms-brands__track { animation: none; }
 }
 
 /* فرم تماس ([ms_contact_form]) */
